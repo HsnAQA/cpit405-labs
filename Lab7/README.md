@@ -16,6 +16,9 @@ Events: `submit` on the form (button or Enter key) and `keydown` on the search b
 2. Put it in `config.js`: `const UNSPLASH_ACCESS_KEY = "your key";`
 3. Open `index.html`, or the GitHub Pages link.
 
+Keep the key out of Git: the Unsplash API terms say the Access Key must stay confidential.
+After adding it, run `git update-index --skip-worktree Lab7/config.js` so Git ignores your local copy.
+
 If `config.js` has no key, the page asks for one and keeps it in the browser (`localStorage`).
 
 ## Testing with Postman
