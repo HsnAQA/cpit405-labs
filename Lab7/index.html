@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPIT-405 lab 7</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/lab.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="lab-bar"><a href="../">CPIT-405 Labs</a><strong class="lab-no">LAB <b>07</b> &middot; Unsplash API</strong></header>
+    <main>
+      <h1>Lab 7</h1>
+      <h2>Image search with the Unsplash API</h2>
+
+      <form id="search-form" class="search">
+        <label for="search-input">Search for photos</label>
+        <input id="search-input" type="search" placeholder="e.g. Jeddah, mountains, coffee" required>
+
+        <fieldset class="methods">
+          <legend>Request method</legend>
+          <label><input type="radio" name="method" value="xhr" checked> XMLHttpRequest</label>
+          <label><input type="radio" name="method" value="promises"> fetch with promises</label>
+          <label><input type="radio" name="method" value="async"> fetch with async/await</label>
+        </fieldset>
+
+        <button id="search-btn" type="submit">Search</button>
+      </form>
+
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <div id="key-box" class="key-box" hidden>
+        <p>No Unsplash Access Key was found in <code>config.js</code>. Paste one to try the page:</p>
+        <input id="key-input" type="text" placeholder="Unsplash Access Key">
+        <button id="key-save" type="button">Save key</button>
+      </div>
+
+      <div id="results" class="results"></div>
+
+      <p class="back"><a href="../">Back to all labs</a></p>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+/* Lab 7 styles. The shared page look comes from ../assets/lab.css. */
+
+body > main {
+  max-width: 1040px;
+}
+
+.search {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 8px;
+  padding: 18px;
+  background-color: #f6f6f6;
+}
+
+.search label {
+  font-size: 14px;
+}
+
+.search input[type="search"] {
+  width: 100%;
+  font-size: 18px;
+  padding: 10px 12px;
+}
+
+.methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  background-color: #ffffff;
+}
+
+.methods legend {
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0 6px;
+}
+
+.methods label {
+  font-weight: 500;
+}
+
+.search button {
+  justify-self: start;
+}
+
+.status {
+  min-height: 1.4em;
+  color: #5f5f5f;
+}
+
+.key-box {
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background-color: #ffffff;
+  border: 2px solid #e4002b;
+}
+
+.key-box p {
+  margin-top: 0;
+}
+
+.key-box input {
+  width: min(360px, 100%);
+  margin: 0 8px 8px 0;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  margin: 0;
+  background-color: #ffffff;
+  border: 1px solid #e2e2e2;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.card figcaption {
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+.card a {
+  text-decoration: none;
+}

@@ -4,113 +4,119 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CPIT-405 lab 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/lab.css">
   </head>
   <body>
-    <!-- Task 1: title, heading, link, two paragraphs with hr, clickable image -->
-    <h1>Lab 2: HTML</h1>
+    <header class="lab-bar"><a href="../">CPIT-405 Labs</a><strong class="lab-no">LAB <b>02</b> &middot; HTML</strong></header>
+    <main class="lab-page">
+      <!-- Task 1: title, heading, link, two paragraphs with hr, clickable image -->
+      <h1>Lab 2: HTML</h1>
 
-    <p>Course website: <a href="https://cpit405.gitlab.io">https://cpit405.gitlab.io</a></p>
+      <p>Course website: <a href="https://cpit405.gitlab.io">https://cpit405.gitlab.io</a></p>
 
-    <p>
-      HTML gives a web page its structure. Every page has a head part with information about the
-      page and a body part with the content the user sees.
-    </p>
-    <hr>
-    <p>
-      In this lab I practice the most common HTML tags: headings, paragraphs, lists, tables, and
-      forms, and then I publish the page on GitHub Pages.
-    </p>
+      <p>
+        HTML gives a web page its structure. Every page has a head part with information about the
+        page and a body part with the content the user sees.
+      </p>
+      <hr>
+      <p>
+        In this lab I practice the most common HTML tags: headings, paragraphs, lists, tables, and
+        forms, and then I publish the page on GitHub Pages.
+      </p>
 
-    <a href="https://www.kau.edu.sa" target="_blank">
-      <img src="https://cpit405.gitlab.io/images/KAU_logo.png" alt="King Abdulaziz University logo" width="150">
-    </a>
+      <a href="https://www.kau.edu.sa" target="_blank">
+        <img src="https://cpit405.gitlab.io/images/KAU_logo.png" alt="King Abdulaziz University logo" width="150">
+      </a>
 
-    <!-- Task 2: five paragraphs that use strong, em, sup, sub, and span -->
-    <p>The <strong>head</strong> element holds data about the page, such as its title.</p>
-    <p>The <em>body</em> element holds everything that is displayed in the browser.</p>
-    <p>The area of a square with side x is x<sup>2</sup>.</p>
-    <p>Water is written as H<sub>2</sub>O.</p>
-    <p>A <span style="color: teal;">span</span> is an inline element used to format part of a text.</p>
+      <!-- Task 2: five paragraphs that use strong, em, sup, sub, and span -->
+      <p>The <strong>head</strong> element holds data about the page, such as its title.</p>
+      <p>The <em>body</em> element holds everything that is displayed in the browser.</p>
+      <p>The area of a square with side x is x<sup>2</sup>.</p>
+      <p>Water is written as H<sub>2</sub>O.</p>
+      <p>A <span style="color: teal;">span</span> is an inline element used to format part of a text.</p>
 
-    <!-- Task 3: heading levels -->
-    <h1>Heading elements</h1>
+      <!-- Task 3: heading levels -->
+      <h1>Heading elements</h1>
 
-    <h2>Summary</h2>
-    <p>Some text here...</p>
+      <h2>Summary</h2>
+      <p>Some text here...</p>
 
-    <h2>Examples</h2>
+      <h2>Examples</h2>
 
-    <h3>Example 1</h3>
-    <p>Some text here...</p>
+      <h3>Example 1</h3>
+      <p>Some text here...</p>
 
-    <h3>Example 2</h3>
-    <p>Some text here...</p>
+      <h3>Example 2</h3>
+      <p>Some text here...</p>
 
-    <h2>See also</h2>
-    <p>Some text here...</p>
+      <h2>See also</h2>
+      <p>Some text here...</p>
 
-    <!-- Task 4: ordered, unordered, and definition lists -->
-    <h2>Lists</h2>
+      <!-- Task 4: ordered, unordered, and definition lists -->
+      <h2>Lists</h2>
 
-    <ol>
-      <li>Write the HTML page</li>
-      <li>Push it to GitHub</li>
-      <li>Enable GitHub Pages</li>
-    </ol>
+      <ol>
+        <li>Write the HTML page</li>
+        <li>Push it to GitHub</li>
+        <li>Enable GitHub Pages</li>
+      </ol>
 
-    <ul>
-      <li>HTML</li>
-      <li>CSS</li>
-      <li>JavaScript</li>
-    </ul>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
 
-    <dl>
-      <dt>HTML</dt>
-      <dd>The markup language that gives a web page its structure.</dd>
-      <dt>CSS</dt>
-      <dd>The style sheet language used to style a web page.</dd>
-    </dl>
+      <dl>
+        <dt>HTML</dt>
+        <dd>The markup language that gives a web page its structure.</dd>
+        <dt>CSS</dt>
+        <dd>The style sheet language used to style a web page.</dd>
+      </dl>
 
-    <!-- Task 5: table with a heading row -->
-    <h2>Web technologies</h2>
+      <!-- Task 5: table with a heading row -->
+      <h2>Web technologies</h2>
 
-    <table border="1">
-      <tr>
-        <th>Basics</th>
-        <th>Front-end Frameworks</th>
-        <th>Server-side frameworks</th>
-      </tr>
-      <tr>
-        <td>HTML</td>
-        <td>React</td>
-        <td>Spring</td>
-      </tr>
-      <tr>
-        <td>CSS</td>
-        <td>Angular</td>
-        <td>Django</td>
-      </tr>
-      <tr>
-        <td>JS</td>
-        <td>Vue</td>
-        <td>Laravel</td>
-      </tr>
-    </table>
+      <table border="1">
+        <tr>
+          <th>Basics</th>
+          <th>Front-end Frameworks</th>
+          <th>Server-side frameworks</th>
+        </tr>
+        <tr>
+          <td>HTML</td>
+          <td>React</td>
+          <td>Spring</td>
+        </tr>
+        <tr>
+          <td>CSS</td>
+          <td>Angular</td>
+          <td>Django</td>
+        </tr>
+        <tr>
+          <td>JS</td>
+          <td>Vue</td>
+          <td>Laravel</td>
+        </tr>
+      </table>
 
-    <!-- Task 6: login form -->
-    <h2>Login</h2>
+      <!-- Task 6: login form -->
+      <h2>Login</h2>
 
-    <form action="#" method="post">
-      <label for="login">Login:</label>
-      <input type="text" id="login" name="login">
-      <br><br>
-      <label for="password">Password:</label>
-      <input type="password" id="password" name="password">
-      <br><br>
-      <input type="submit" value="Submit">
-    </form>
+      <form action="#" method="post">
+        <label for="login">Login:</label>
+        <input type="text" id="login" name="login">
+        <br><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password">
+        <br><br>
+        <input type="submit" value="Submit">
+      </form>
 
-    <hr>
-    <p><a href="../">Back to all labs</a></p>
+      <hr>
+      <p><a href="../">Back to all labs</a></p>
+    </main>
   </body>
 </html>

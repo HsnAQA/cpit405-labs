@@ -1,648 +1,434 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="CPIT-405 Internet Applications lab repository." />
-    <title>CPIT-405 Lab Notebook | Hassan Asiri</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hassan Asiri's CPIT-405 Internet Applications labs, one folder per lab.">
+    <title>CPIT-405 Labs | Hassan Asiri</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
     <style>
       :root {
-        color-scheme: light;
-        font-family:
-          Inter,
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          'Segoe UI',
-          sans-serif;
-        --ink: #152331;
-        --muted: #5e6c75;
-        --paper: #f8f7f2;
-        --surface: #ffffff;
-        --line: #d8dedc;
-        --accent: #0a6b63;
-        --accent-soft: #dff2ec;
-        --pending: #9b6d13;
+        --ink: #111111;
+        --muted: #5f5f5f;
+        --line: #e2e2e2;
+        --panel: #f6f6f6;
+        --red: #e4002b;
+        --ok: #0b7a3e;
       }
 
       * {
         box-sizing: border-box;
-      }
-      html {
-        scroll-behavior: smooth;
-        -webkit-text-size-adjust: 100%;
-      }
-      body {
         min-width: 0;
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        line-height: 1.55;
       }
+
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: var(--ink);
+        font: 16px/1.55 "Archivo", "Segoe UI", system-ui, sans-serif;
+        overflow-x: clip;
+      }
+
       a {
         color: inherit;
       }
-      p,
-      h1,
-      h2,
-      h3,
-      dd,
-      .open-lab {
-        overflow-wrap: anywhere;
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding-left: max(5vw, 16px);
+        padding-right: max(5vw, 16px);
       }
 
-      .skip-link {
-        position: fixed;
-        top: 0.75rem;
-        left: 0.75rem;
-        z-index: 2;
-        padding: 0.7rem 0.9rem;
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+
+      .skip:focus {
+        left: 16px;
+        top: 16px;
         background: var(--ink);
-        color: #ffffff;
-        text-decoration: none;
-        transform: translateY(-150%);
+        color: #fff;
+        padding: 8px 12px;
       }
 
-      .skip-link:focus {
-        transform: translateY(0);
+      /* Header */
+      header {
+        border-top: 8px solid var(--ink);
+        padding-block: clamp(28px, 5vw, 56px) 24px;
       }
 
-      .site-header,
-      main,
-      footer {
-        width: min(1120px, calc(100% - clamp(2rem, 6vw, 4rem)));
-        margin-inline: auto;
-      }
-
-      .site-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        min-height: 4.75rem;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .course-code,
-      .term {
-        margin: 0;
-        font-size: 0.78rem;
-        font-weight: 750;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .term {
-        color: var(--muted);
-        font-weight: 650;
-      }
-      main {
-        padding-block: clamp(3.5rem, 7vw, 6.5rem);
-      }
-
-      .hero {
+      .head {
         display: grid;
-        grid-template-columns: minmax(0, 1.55fr) minmax(220px, 0.72fr);
-        gap: clamp(2rem, 6vw, 6rem);
+        gap: 20px 40px;
         align-items: end;
-        padding-bottom: clamp(3rem, 7vw, 5.5rem);
-        border-bottom: 2px solid var(--ink);
       }
 
-      .kicker {
-        margin: 0 0 1rem;
-        color: var(--accent);
-        font-size: 0.82rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      h1,
-      h2,
-      h3,
-      p {
-        margin-top: 0;
+      @media (min-width: 820px) {
+        .head {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
       }
 
       h1 {
-        max-width: 12ch;
-        margin-bottom: 1.35rem;
-        font-size: clamp(3.1rem, 8vw, 6.3rem);
-        letter-spacing: -0.075em;
-        line-height: 0.92;
-      }
-
-      .intro {
-        max-width: 62ch;
-        margin-bottom: 0;
-        color: var(--muted);
-        font-size: clamp(1rem, 1.7vw, 1.18rem);
-      }
-
-      .profile {
-        padding: 1.5rem;
-        border: 1px solid var(--line);
-        border-top: 5px solid var(--accent);
-        background: var(--surface);
-      }
-
-      .profile-label,
-      .detail-label {
-        margin-bottom: 0.45rem;
-        color: var(--muted);
-        font-size: 0.78rem;
-        font-weight: 750;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .profile-name {
-        margin-bottom: 1rem;
-        font-size: 1.5rem;
-        font-weight: 780;
-        line-height: 1.1;
-      }
-      .profile dl {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 0.4rem 0.9rem;
         margin: 0;
-        font-size: 0.92rem;
+        font-size: clamp(44px, 8vw, 84px);
+        font-weight: 800;
+        font-stretch: 115%;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
       }
-      .profile dt {
+
+      h1 span {
+        color: var(--red);
+      }
+
+      .lead {
+        margin: 14px 0 0;
         color: var(--muted);
-      }
-      .profile dd {
-        margin: 0;
-        font-weight: 650;
+        font-size: 18px;
+        max-width: 56ch;
       }
 
-      .section-heading {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 1rem;
-        margin-top: clamp(3rem, 7vw, 5.5rem);
-        margin-bottom: 1.25rem;
-      }
-
-      h2 {
-        margin-bottom: 0;
-        font-size: clamp(1.6rem, 3vw, 2.35rem);
-        letter-spacing: -0.04em;
-      }
-      .section-note {
-        margin-bottom: 0;
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-      .lab-list {
-        border-top: 1px solid var(--line);
-      }
-
-      .lab-row {
+      .facts {
         display: grid;
-        grid-template-columns: 110px minmax(0, 1fr) minmax(150px, 0.55fr) auto;
-        gap: 1.5rem;
-        align-items: center;
-        padding: 1.45rem 0;
+        grid-template-columns: repeat(3, auto);
+        gap: 4px 28px;
+        margin: 0;
+      }
+
+      .facts div {
+        border-top: 2px solid var(--ink);
+        padding-top: 8px;
+      }
+
+      .facts dt {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .facts dd {
+        margin: 0;
+        font-weight: 800;
+        font-stretch: 112%;
+        font-size: clamp(22px, 3vw, 32px);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Lab list: one row per lab, like a timetable */
+      .list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 2px solid var(--ink);
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr);
+        gap: 6px 24px;
+        padding: 22px 0;
         border-bottom: 1px solid var(--line);
       }
 
-      .lab-index {
-        margin-bottom: 0;
-        color: var(--accent);
-        font-size: 0.86rem;
+      @media (min-width: 820px) {
+        .row {
+          grid-template-columns: 120px minmax(0, 1fr) 250px;
+          align-items: start;
+        }
+      }
+
+      .num {
+        font-size: clamp(48px, 7vw, 68px);
         font-weight: 800;
-        letter-spacing: 0.08em;
+        font-stretch: 125%;
+        line-height: 0.9;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
       }
-      h3 {
-        margin-bottom: 0.25rem;
-        font-size: 1.15rem;
+
+      .row h2 {
+        margin: 2px 0 6px;
+        font-size: 22px;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
       }
-      .lab-summary,
-      .lab-meta {
-        margin-bottom: 0;
+
+      .row p {
+        margin: 0;
         color: var(--muted);
-        font-size: 0.93rem;
+        max-width: 62ch;
       }
-      .lab-meta {
+
+      .tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.45rem;
+        gap: 6px;
+        margin-top: 10px;
+        padding: 0;
+        list-style: none;
       }
 
-      .inline-link {
-        color: var(--accent);
-        font-weight: 720;
-        text-decoration-thickness: 2px;
-        text-underline-offset: 0.16em;
+      .tags li {
+        font-size: 13px;
+        font-weight: 600;
+        background: var(--panel);
+        padding: 2px 8px;
       }
 
-      .inline-link:focus-visible {
-        outline: 3px solid #d08d1a;
-        outline-offset: 2px;
-      }
-
-      .status {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        width: fit-content;
-        padding: 0.36rem 0.58rem;
-        border: 1px solid currentColor;
-        color: var(--accent);
-        font-size: 0.76rem;
-        font-weight: 780;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-      }
-
-      .status::before {
-        width: 0.48rem;
-        height: 0.48rem;
-        border-radius: 50%;
-        background: currentColor;
-        content: '';
-      }
-      .status.pending {
-        color: var(--pending);
-      }
-
-      .open-lab {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 44px;
-        padding: 0.65rem 0.9rem;
-        border: 1px solid var(--ink);
-        background: var(--ink);
-        color: #ffffff;
-        font-size: 0.88rem;
-        font-weight: 720;
-        text-decoration: none;
-        cursor: pointer;
-        touch-action: manipulation;
-        transition:
-          background 180ms ease,
-          color 180ms ease;
-      }
-
-      .open-lab:hover,
-      .open-lab:focus-visible {
-        background: var(--accent);
-        border-color: var(--accent);
-      }
-      .open-lab:focus-visible,
-      .lab-row a:focus-visible {
-        outline: 3px solid #d08d1a;
-        outline-offset: 3px;
-      }
-
-      .open-lab[aria-disabled='true'] {
-        border-color: var(--line);
-        background: transparent;
-        color: var(--muted);
-        cursor: default;
-      }
-
-      .lab-actions {
+      .actions {
         display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-      }
-      .lab-actions .open-lab {
-        width: 100%;
-      }
-
-      .open-lab.primary {
-        border-color: var(--accent);
-        background: var(--accent);
-        color: #ffffff;
-      }
-      .open-lab.primary:hover,
-      .open-lab.primary:focus-visible {
-        background: #074f48;
-        border-color: #074f48;
+        flex-wrap: wrap;
+        gap: 8px;
+        grid-column: 2;
+        margin-top: 8px;
       }
 
-      .open-lab.secondary {
-        background: transparent;
-        color: var(--ink);
+      @media (min-width: 820px) {
+        .actions {
+          grid-column: 3;
+          justify-content: flex-end;
+          margin-top: 6px;
+        }
       }
-      .open-lab.secondary:hover,
-      .open-lab.secondary:focus-visible {
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 42px;
+        padding: 8px 16px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1px solid var(--ink);
+        white-space: nowrap;
+      }
+
+      .btn.main {
         background: var(--ink);
-        border-color: var(--ink);
         color: #ffffff;
       }
 
-      .detail-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        border-top: 1px solid var(--line);
-        border-left: 1px solid var(--line);
+      .btn:hover,
+      .btn:focus-visible {
+        background: var(--red);
+        border-color: var(--red);
+        color: #ffffff;
+        outline: none;
       }
-      .detail {
-        min-height: 170px;
-        padding: 1.4rem;
-        border-right: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        background: var(--surface);
-      }
-      .detail:nth-child(2) {
-        background: var(--accent-soft);
-      }
-      .detail-label {
-        margin-bottom: 0.75rem;
-      }
-      .detail strong {
-        display: block;
-        margin-bottom: 0.45rem;
-        font-size: 1.1rem;
-      }
-      .detail p {
-        margin-bottom: 0;
+
+      .local {
+        display: inline-flex;
+        align-items: center;
+        min-height: 42px;
+        padding: 8px 12px;
+        font-size: 14px;
+        font-weight: 600;
         color: var(--muted);
-        font-size: 0.92rem;
+        border: 1px dashed #bdbdbd;
+      }
+
+      .note {
+        margin: 28px 0 0;
+        padding: 18px 20px;
+        background: var(--panel);
+        border-left: 4px solid var(--red);
+      }
+
+      .note h2 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+
+      .note p {
+        margin: 0;
+      }
+
+      .note code {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.92em;
       }
 
       footer {
-        display: flex;
-        justify-content: space-between;
-        gap: 1rem;
-        padding-block: 1.5rem 2.5rem;
+        margin-top: 48px;
+        padding-block: 20px 32px;
         border-top: 1px solid var(--line);
         color: var(--muted);
-        font-size: 0.86rem;
+        font-size: 14px;
       }
 
-      @media (max-width: 960px) {
-        .lab-row {
-          grid-template-columns: 90px minmax(0, 1fr) auto;
-        }
-
-        .lab-meta {
-          grid-column: 2 / 3;
-        }
-
-        .detail-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-
-        .detail:last-child {
-          grid-column: 1 / -1;
-          min-height: auto;
-        }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
       }
 
-      @media (max-width: 760px) {
-        .site-header,
-        footer {
-          align-items: flex-start;
-          flex-direction: column;
-          justify-content: center;
-          gap: 0.25rem;
+      @media (max-width: 520px) {
+        .row {
+          grid-template-columns: 64px minmax(0, 1fr);
+          gap: 4px 14px;
         }
-        .hero,
-        .detail-grid {
-          grid-template-columns: 1fr;
-        }
-        .lab-row {
-          grid-template-columns: 1fr;
-          gap: 0.7rem;
-        }
-        .lab-meta,
-        .detail:last-child {
-          grid-column: auto;
-        }
-        .section-heading {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-      }
 
-      @media (max-width: 480px) {
-        .site-header {
-          min-height: 4.25rem;
-        }
-        .course-code,
-        .term {
-          font-size: 0.72rem;
-        }
-        main {
-          padding-block: 2.75rem 3.5rem;
-        }
-        h1 {
-          font-size: clamp(2.8rem, 16vw, 4rem);
-          letter-spacing: -0.06em;
-        }
-        .profile,
-        .detail {
-          padding: 1.15rem;
-        }
-        .open-lab {
-          width: 100%;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        * {
-          transition-duration: 0.01ms !important;
+        .facts {
+          gap: 4px 16px;
         }
       }
     </style>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
-      <p class="course-code">CPIT-405 / Internet Applications</p>
-      <p class="term">Lab repository</p>
+    <a class="skip" href="#labs">Skip to the labs</a>
+
+    <header>
+      <div class="wrap head">
+        <div>
+          <h1>CPIT-405 <span>Labs</span></h1>
+          <p class="lead">Hassan Asiri, Internet Applications, King Abdulaziz University. Every lab has its own folder with its source files and a page you can open.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Labs</dt><dd>10</dd></div>
+          <div><dt>Live pages</dt><dd>7</dd></div>
+          <div><dt>Run locally</dt><dd>3</dd></div>
+        </dl>
+      </div>
     </header>
 
-    <main id="main-content">
-      <section class="hero" aria-labelledby="page-title">
-        <div>
-          <p class="kicker">Practical work archive</p>
-          <h1 id="page-title">Lab notebook.</h1>
-          <p class="intro">
-            An organised record of my CPIT-405 lab work. Each lab has its own folder, source files,
-            and published page so progress stays easy to review during the semester.
-          </p>
-        </div>
+    <main class="wrap" id="labs">
+      <ol class="list">
+        <li class="row">
+          <span class="num">01</span>
+          <div>
+            <h2>Development environment and web basics</h2>
+            <p>A local HTML page served with Live Server, published on GitHub Pages, shared with ngrok, and HTTP requests tested in Postman.</p>
+            <ul class="tags"><li>HTML</li><li>GitHub</li><li>ngrok</li><li>Postman</li></ul>
+          </div>
+          <div class="actions">
+            <a class="btn main" href="Lab1/">Open lab</a>
+            <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab1">Source</a>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num">02</span>
+          <div>
+            <h2>HTML structure</h2>
+            <p>Links, a clickable image, text formatting tags, headings, three kinds of lists, a table and a login form.</p>
+            <ul class="tags"><li>HTML</li></ul>
+          </div>
+          <div class="actions">
+            <a class="btn main" href="Lab2/">Open lab</a>
+            <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab2">Source</a>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num">03</span>
+          <div>
+            <h2>CSS selectors and priority</h2>
+            <p>An image styled with a descendant selector, and each span's color worked out from CSS specificity and :hover.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li></ul>
+          </div>
+          <div class="actions">
+            <a class="btn main" href="Lab3/">Open lab</a>
+            <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab3">Source</a>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num">04</span>
+          <div>
+            <h2>Auto parts order form</h2>
+            <p>An order form for car spare parts with labels, input types and a textarea, styled with an external CSS file.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>Forms</li></ul>
+          </div>
+          <div class="actions">
+            <a class="btn main" href="Lab4/">Open lab</a>
+            <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab4">Source</a>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num">05</span>
+          <div>
+            <h2>NBA player stats dashboard</h2>
+            <p>A table built with the DOM API from a JavaScript array, with search, team filter, sorting, row highlight and dark mode.</p>
+            <ul class="tags"><li>JavaScript</li><li>DOM</li><li>Events</li></ul>
+          </div>
+          <div class="actions">
+            <a class="btn main" href="Lab5/">Open lab</a>
+            <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab5">Source</a>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num">06</span>
+          <div>
+            <h2>Like and dislike with cookies</h2>
+            <p>Like and dislike counters with one vote and one comment per visitor, and a reset, all stored in cookies.</p>
+            <ul class="tags"><li>JavaScript</li><li>DOM</li><li>Cookies</li></ul>
+          </div>
+          <div class="actions">
+            <a class="btn main" href="Lab6/">Open lab</a>
+            <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab6">Source</a>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num">07</span>
+          <div>
+            <h2>Image search with the Unsplash API</h2>
+            <p>Searches Unsplash photos three ways (XMLHttpRequest, fetch with promises, fetch with async/await) and builds the result cards with the DOM API.</p>
+            <ul class="tags"><li>JavaScript</li><li>Ajax</li><li>Fetch API</li></ul>
+          </div>
+          <div class="actions">
+            <a class="btn main" href="Lab7/">Open lab</a>
+            <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab7">Source</a>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num">10</span>
+          <div>
+            <h2>PHP and MariaDB</h2>
+            <p>A power function (loop and recursion), the Person and Professor classes from the class diagram, and a PDO connection that runs SHOW DATABASES.</p>
+            <ul class="tags"><li>PHP</li><li>OOP</li><li>PDO</li><li>MariaDB</li></ul>
+          </div>
+          <div class="actions">
+            <span class="local">Runs locally</span>
+            <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab10">Source</a>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num">11</span>
+          <div>
+            <h2>Ajax with PHP and JSON</h2>
+            <p>A PHP array turned into JSON with json_encode, requested with Ajax, printed in the console and shown in a table.</p>
+            <ul class="tags"><li>PHP</li><li>JSON</li><li>Ajax</li></ul>
+          </div>
+          <div class="actions">
+            <span class="local">Runs locally</span>
+            <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab11">Source</a>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num">12</span>
+          <div>
+            <h2>Ajax with XML, JSON and POST</h2>
+            <p>PHP sends the same table as XML and as JSON, the page parses both, and a form sends a POST request with Ajax.</p>
+            <ul class="tags"><li>PHP</li><li>XML</li><li>JSON</li><li>Ajax</li></ul>
+          </div>
+          <div class="actions">
+            <span class="local">Runs locally</span>
+            <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab12">Source</a>
+          </div>
+        </li>
+      </ol>
 
-        <aside class="profile" aria-label="Repository details">
-          <p class="profile-label">Course workspace</p>
-          <p class="profile-name">CPIT-405 Labs</p>
-          <dl>
-            <dt>Course</dt>
-            <dd>CPIT-405</dd>
-            <dt>Focus</dt>
-            <dd>Internet Applications</dd>
-            <dt>Structure</dt>
-            <dd>One folder per lab</dd>
-          </dl>
-        </aside>
-      </section>
-
-      <section aria-labelledby="labs-title">
-        <div class="section-heading">
-          <h2 id="labs-title">Lab index</h2>
-          <p class="section-note">Updated as each practical task is completed.</p>
-        </div>
-
-        <div class="lab-list">
-          <article class="lab-row">
-            <p class="lab-index">LAB 01</p>
-            <div>
-              <h3>Development environment and web basics</h3>
-              <p class="lab-summary">
-                Local HTML setup, GitHub repository publishing, ngrok sharing, and HTTP request
-                testing.
-              </p>
-            </div>
-            <div class="lab-meta" aria-label="Lab 1 completion details">
-              <span class="status">Completed</span>
-              <span>HTML, GitHub, ngrok, Postman</span>
-            </div>
-            <div class="lab-actions">
-              <a class="open-lab primary" href="Lab1/"
-                >Open lab page</a
-              >
-              <a class="open-lab secondary" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab1"
-                >Open source</a
-              >
-            </div>
-          </article>
-
-          <article class="lab-row">
-            <p class="lab-index">LAB 02</p>
-            <div>
-              <h3>HTML structure</h3>
-              <p class="lab-summary">A page with links, a clickable image, text formatting tags, headings, three kinds of lists, a table, and a login form.</p>
-            </div>
-            <div class="lab-meta" aria-label="Lab 2 completion details">
-              <span class="status">Completed</span>
-              <span>HTML</span>
-            </div>
-            <div class="lab-actions">
-              <a class="open-lab primary" href="Lab2/">Open lab page</a>
-              <a class="open-lab secondary" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab2"
-                >Open source</a
-              >
-            </div>
-          </article>
-
-          <article class="lab-row">
-            <p class="lab-index">LAB 03</p>
-            <div>
-              <h3>CSS selectors and priority</h3>
-              <p class="lab-summary">Styling an image with a descendant selector and predicting each span's color from CSS specificity and :hover.</p>
-            </div>
-            <div class="lab-meta" aria-label="Lab 3 completion details">
-              <span class="status">Completed</span>
-              <span>HTML, CSS</span>
-            </div>
-            <div class="lab-actions">
-              <a class="open-lab primary" href="Lab3/">Open lab page</a>
-              <a class="open-lab secondary" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab3"
-                >Open source</a
-              >
-            </div>
-          </article>
-
-          <article class="lab-row">
-            <p class="lab-index">LAB 04</p>
-            <div>
-              <h3>Auto parts order form</h3>
-              <p class="lab-summary">An order form for car spare parts with labels, input types, and a textarea, styled with an external CSS file.</p>
-            </div>
-            <div class="lab-meta" aria-label="Lab 4 completion details">
-              <span class="status">Completed</span>
-              <span>HTML, CSS</span>
-            </div>
-            <div class="lab-actions">
-              <a class="open-lab primary" href="Lab4/">Open lab page</a>
-              <a class="open-lab secondary" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab4"
-                >Open source</a
-              >
-            </div>
-          </article>
-
-          <article class="lab-row">
-            <p class="lab-index">LAB 05</p>
-            <div>
-              <h3>NBA player stats dashboard</h3>
-              <p class="lab-summary">A table built with the DOM API from a JS array, with search, team filter, dark mode, row highlight, and column sorting.</p>
-            </div>
-            <div class="lab-meta" aria-label="Lab 5 completion details">
-              <span class="status">Completed</span>
-              <span>JavaScript, DOM, events</span>
-            </div>
-            <div class="lab-actions">
-              <a class="open-lab primary" href="Lab5/">Open lab page</a>
-              <a class="open-lab secondary" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab5"
-                >Open source</a
-              >
-            </div>
-          </article>
-
-          <article class="lab-row">
-            <p class="lab-index">LAB 06</p>
-            <div>
-              <h3>Like and dislike with cookies</h3>
-              <p class="lab-summary">Like and dislike counters with one vote per visitor, one comment per visitor, and a reset, all stored in cookies.</p>
-            </div>
-            <div class="lab-meta" aria-label="Lab 6 completion details">
-              <span class="status">Completed</span>
-              <span>JavaScript, DOM, cookies</span>
-            </div>
-            <div class="lab-actions">
-              <a class="open-lab primary" href="Lab6/">Open lab page</a>
-              <a class="open-lab secondary" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab6"
-                >Open source</a
-              >
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section aria-labelledby="workflow-title">
-        <div class="section-heading">
-          <h2 id="workflow-title">Repository workflow</h2>
-          <p class="section-note">Simple structure, clear evidence.</p>
-        </div>
-
-        <div class="detail-grid">
-          <article class="detail">
-            <p class="detail-label">01. Organise</p>
-            <strong>One folder per lab</strong>
-            <p>
-              Every lab keeps its own page and supporting material inside a dedicated directory.
-            </p>
-          </article>
-          <article class="detail">
-            <p class="detail-label">02. Publish</p>
-            <strong>Source stays traceable</strong>
-            <p>Changes are recorded in Git and the course homepage links to each published lab.</p>
-          </article>
-          <article class="detail">
-            <p class="detail-label">03. Review</p>
-            <strong>Evidence is easy to find</strong>
-            <p>Lab status and tools used are recorded in the index for quick course review.</p>
-          </article>
-        </div>
+      <section class="note">
+        <h2>Running the PHP labs</h2>
+        <p>GitHub Pages only serves static files, so labs 10, 11 and 12 run on a local PHP server. Open a terminal in the repository folder, run <code>php -S localhost:4000</code>, then open <code>http://localhost:4000/Lab10/</code>.</p>
       </section>
     </main>
 
     <footer>
-      <span>CPIT-405 Internet Applications</span>
-      <span>Course lab archive</span>
+      <div class="wrap">
+        <span>CPIT-405 Internet Applications</span>
+        <a href="https://github.com/HsnAQA/cpit405-labs">github.com/HsnAQA/cpit405-labs</a>
+      </div>
     </footer>
   </body>
 </html>

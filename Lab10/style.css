@@ -1,0 +1,31 @@
+/* Lab 10 styles. The shared page look comes from ../assets/lab.css. */
+
+.tasks {
+  font-size: 19px;
+  line-height: 2.1;
+  padding-left: 24px;
+}
+
+form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 20px 0;
+  padding: 14px 16px;
+  background-color: #f6f6f6;
+}
+
+input[type="number"] {
+  width: 100px;
+}
+
+.diagram {
+  max-width: 100%;
+  border: 1px solid #e2e2e2;
+}
+
+.error {
+  color: #e4002b;
+  font-weight: 700;
+}
