@@ -10,9 +10,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CPIT-405 lab 10</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/lab.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header class="lab-bar"><a href="../">CPIT-405 Labs</a><strong class="lab-no">LAB <b>10</b> &middot; PHP and MariaDB</strong></header>
     <main>
         <h1>Lab 10</h1>
         <h2>PHP and MariaDB</h2>

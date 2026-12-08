@@ -1,0 +1,219 @@
+/* Shared look for every lab page: white page, black ink, one red accent.
+   Each lab loads this first, then its own style.css, so the lab's own
+   required rules always win. */
+
+:root {
+  --ink: #111111;
+  --muted: #5f5f5f;
+  --line: #e2e2e2;
+  --panel: #f6f6f6;
+  --red: #e4002b;
+  --font: "Archivo", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--ink);
+  font: 16px/1.6 var(--font);
+}
+
+/* Top strip with the course name and the way back to the lab list */
+.lab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px max(5vw, 16px);
+  border-top: 6px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.lab-bar a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lab-bar a:hover,
+.lab-bar a:focus-visible {
+  color: var(--red);
+}
+
+.lab-bar .lab-no {
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: 0.02em;
+}
+
+.lab-bar .lab-no b {
+  color: var(--red);
+}
+
+/* Page body: one readable column */
+.lab-page,
+body > main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px max(5vw, 16px) 56px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 800;
+  font-stretch: 112%;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 24px;
+  margin: 32px 0 12px;
+}
+
+h3 {
+  font-size: 19px;
+  margin: 24px 0 8px;
+}
+
+h1 + h2 {
+  margin-top: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--red);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--red);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 24px 0;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--panel);
+  padding: 1px 5px;
+}
+
+pre {
+  background: var(--panel);
+  border-left: 4px solid var(--ink);
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Tables: thin rules, bold header line */
+table {
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  min-width: 260px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+}
+
+/* Forms */
+label {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid #bdbdbd;
+  background: #ffffff;
+  padding: 8px 10px;
+  border-radius: 0;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+
+button,
+input[type="submit"] {
+  font: inherit;
+  font-weight: 700;
+  background: var(--ink);
+  color: #ffffff;
+  border: 1px solid var(--ink);
+  padding: 9px 18px;
+  min-height: 42px;
+  cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+}
+
+.back {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  th,
+  td {
+    padding: 6px 8px;
+  }
+}

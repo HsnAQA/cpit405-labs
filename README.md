@@ -25,6 +25,7 @@ Live site (GitHub Pages): https://hsnaqa.github.io/cpit405-labs/
 | --- | --- |
 | `index.html` | Course homepage that links to every lab. |
 | `LabN/` | Everything for lab N. Each lab opens from its own `index.html` (or `index.php`). |
+| `assets/lab.css` | The shared look (font, colors, tables, forms) every lab page loads before its own CSS. |
 
 Lab tasks are listed on the course site: https://cpit405.gitlab.io/labs/
 
