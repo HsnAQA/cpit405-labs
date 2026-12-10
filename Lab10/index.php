@@ -19,12 +19,13 @@
     <header class="lab-bar"><a href="../">CPIT-405 Labs</a><strong class="lab-no">LAB <b>10</b> &middot; PHP and MariaDB</strong></header>
     <main>
         <h1>Lab 10</h1>
-        <h2>PHP and MariaDB</h2>
+        <h2 class="subtitle">PHP and MariaDB</h2>
         <ol class="tasks">
             <li><a href="power.php">Task 1: The power function</a></li>
             <li><a href="classes.php">Task 2: The Person and Professor classes</a></li>
             <li><a href="databases.php">Task 3: List the databases (SHOW DATABASES)</a></li>
         </ol>
+        <p class="back"><a href="../">Back to all labs</a></p>
     </main>
 </body>
 </html>
