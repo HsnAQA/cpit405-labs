@@ -8,7 +8,7 @@ require_once "Person.php";
 require_once "Professor.php";
 
 $student = new Person("Hassan");
-$professor = new Professor("Dr. Badr", 25000.50);
+$professor = new Professor("Dr. Badraddin", 25000.50);
 ?>
 <!DOCTYPE html>
 <html lang="en">
