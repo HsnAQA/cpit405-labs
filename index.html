@@ -388,7 +388,7 @@
             <ul class="tags"><li>PHP</li><li>OOP</li><li>PDO</li><li>MariaDB</li></ul>
           </div>
           <div class="actions">
-            <span class="local">Runs locally</span>
+            <span class="local" data-lab="Lab10/">Runs locally</span>
             <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab10">Source</a>
           </div>
         </li>
@@ -400,7 +400,7 @@
             <ul class="tags"><li>PHP</li><li>JSON</li><li>Ajax</li></ul>
           </div>
           <div class="actions">
-            <span class="local">Runs locally</span>
+            <span class="local" data-lab="Lab11/">Runs locally</span>
             <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab11">Source</a>
           </div>
         </li>
@@ -412,7 +412,7 @@
             <ul class="tags"><li>PHP</li><li>XML</li><li>JSON</li><li>Ajax</li></ul>
           </div>
           <div class="actions">
-            <span class="local">Runs locally</span>
+            <span class="local" data-lab="Lab12/">Runs locally</span>
             <a class="btn" href="https://github.com/HsnAQA/cpit405-labs/tree/main/Lab12">Source</a>
           </div>
         </li>
@@ -430,5 +430,17 @@
         <a href="https://github.com/HsnAQA/cpit405-labs">github.com/HsnAQA/cpit405-labs</a>
       </div>
     </footer>
+    <script>
+      // On a local PHP server the PHP labs can run, so show an Open lab button for them
+      if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+        document.querySelectorAll(".local[data-lab]").forEach(function (badge) {
+          var link = document.createElement("a");
+          link.className = "btn main";
+          link.href = badge.dataset.lab;
+          link.textContent = "Open lab";
+          badge.replaceWith(link);
+        });
+      }
+    </script>
   </body>
 </html>
