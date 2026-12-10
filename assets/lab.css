@@ -158,6 +158,12 @@ th {
   font-weight: 700;
 }
 
+/* A table with the border attribute keeps a full grid on every side */
+table[border] th,
+table[border] td {
+  border: 1px solid var(--ink);
+}
+
 /* Forms */
 label {
   font-weight: 600;
