@@ -93,7 +93,7 @@ h3 {
   margin: 24px 0 8px;
 }
 
-h1 + h2 {
+h1 + h2.subtitle {
   margin-top: 0;
   color: var(--muted);
   font-weight: 600;
@@ -156,6 +156,12 @@ td {
 th {
   border-bottom: 2px solid var(--ink);
   font-weight: 700;
+}
+
+/* A table with the border attribute keeps a full grid on every side */
+table[border] th,
+table[border] td {
+  border: 1px solid var(--ink);
 }
 
 /* Forms */
